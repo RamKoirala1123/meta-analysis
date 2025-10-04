@@ -1,14 +1,14 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { CheckCircle, Users, Award, ArrowRight } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { ParticlesBackground } from "@/components/particles-background"
+import { Button } from "@/components/ui/button";
+import { CheckCircle, Users, Award, ArrowRight } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { ParticlesBackground } from "@/components/particles-background";
 
 export function HeroSection() {
   const scrollToWaitlist = () => {
-    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth" })
-  }
+    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <section className="relative h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-primary/5 overflow-hidden">
@@ -24,7 +24,10 @@ export function HeroSection() {
         <div className="flex justify-center items-center gap-4 mb-12 text-sm text-muted-foreground animate-fade-in">
           <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-full border border-border/50">
             <Users className="h-4 w-4 text-primary" />
-            <span className="font-medium">25+ Students</span>
+            <span className="font-medium">
+              65+ Students including public health experts, researchers and data
+              scientists
+            </span>
           </div>
           <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm px-4 py-2 rounded-full border border-border/50">
             <Award className="h-4 w-4 text-secondary" />
@@ -39,15 +42,16 @@ export function HeroSection() {
         </h1>
 
         <p className="text-xl md:text-2xl text-muted-foreground text-balance mb-10 max-w-3xl mx-auto leading-relaxed animate-slide-up animation-delay-200">
-          Transform your research career with <strong className="text-foreground">autonomy</strong>, create{" "}
-          <strong className="text-foreground">meaningful impact</strong>, and accelerate your success
+          Transform your research career with{" "}
+          <strong className="text-foreground">autonomy</strong>, create{" "}
+          <strong className="text-foreground">meaningful impact</strong>, and
+          accelerate your success
         </p>
 
         <div className="flex flex-wrap justify-center gap-3 mb-10 animate-slide-up animation-delay-400">
           {[
             { text: "No experience required", icon: CheckCircle },
             { text: "Publication-ready skills", icon: Award },
-            { text: "7-day guarantee", icon: CheckCircle },
           ].map((benefit, index) => (
             <div
               key={benefit.text}
@@ -72,7 +76,11 @@ export function HeroSection() {
             variant="outline"
             size="lg"
             className="text-lg px-8 py-4 border-2 border-primary/30 hover:bg-primary/10 transition-all duration-300 bg-transparent"
-            onClick={() => document.getElementById("course-structure")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() =>
+              document
+                .getElementById("course-structure")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
           >
             View Curriculum
           </Button>
@@ -81,11 +89,12 @@ export function HeroSection() {
         <div className="animate-slide-up animation-delay-800">
           <div className="inline-flex items-center gap-2 bg-secondary/10 px-6 py-3 rounded-full border border-secondary/20">
             <p className="text-sm font-medium">
-              <strong className="text-secondary">Limited:</strong> Only 5 students per cohort
+              <strong className="text-secondary">Limited:</strong> Only 5
+              students per cohort
             </p>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

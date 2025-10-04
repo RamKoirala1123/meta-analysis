@@ -1,14 +1,27 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { CheckCircle, Shield, Clock, Gift, Sparkles, Users } from "lucide-react"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  CheckCircle,
+  Shield,
+  Clock,
+  Gift,
+  Sparkles,
+  Users,
+} from "lucide-react";
 
 export function WaitlistSection() {
   const [formData, setFormData] = useState({
@@ -16,25 +29,28 @@ export function WaitlistSection() {
     email: "",
     phone: "",
     role: "",
-  })
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  });
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    await new Promise((resolve) => setTimeout(resolve, 1500));
 
-    console.log("[v0] Form submitted:", formData)
-    setIsSubmitted(true)
-    setIsSubmitting(false)
-  }
+    console.log("[v0] Form submitted:", formData);
+    setIsSubmitted(true);
+    setIsSubmitting(false);
+  };
 
   if (isSubmitted) {
     return (
-      <section id="waitlist" className="py-20 px-4 bg-gradient-to-b from-muted/20 to-background">
+      <section
+        id="waitlist"
+        className="py-20 px-4 bg-gradient-to-b from-muted/20 to-background"
+      >
         <div className="container mx-auto max-w-2xl text-center">
           <Card className="border-0 shadow-xl hover-lift animate-slide-up">
             <CardContent className="p-12">
@@ -45,13 +61,15 @@ export function WaitlistSection() {
                 Welcome to the Waitlist!
               </h3>
               <p className="text-muted-foreground mb-8 text-lg">
-                Thank you for joining! You'll receive early access notifications and exclusive updates about the
-                program.
+                Thank you for joining! You'll receive early access notifications
+                and exclusive updates about the program.
               </p>
               <div className="bg-gradient-to-r from-secondary/20 to-accent/20 p-6 rounded-xl border border-secondary/30">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <Sparkles className="h-5 w-5 text-secondary animate-pulse" />
-                  <p className="font-bold text-secondary">Early Bird Discount Secured!</p>
+                  <p className="font-bold text-secondary">
+                    Early Bird Discount Secured!
+                  </p>
                   <Sparkles className="h-5 w-5 text-secondary animate-pulse" />
                 </div>
                 <p className="text-sm text-muted-foreground">
@@ -62,22 +80,28 @@ export function WaitlistSection() {
           </Card>
         </div>
       </section>
-    )
+    );
   }
 
   return (
-    <section id="waitlist" className="py-20 px-4 bg-gradient-to-b from-muted/20 to-background">
+    <section
+      id="waitlist"
+      className="py-20 px-4 bg-gradient-to-b from-muted/20 to-background"
+    >
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12 animate-slide-up">
           <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
             <Users className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Limited Enrollment</span>
+            <span className="text-sm font-medium text-primary">
+              Limited Enrollment
+            </span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-balance bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
             Join the Waitlist for Early Access
           </h2>
           <p className="text-xl text-muted-foreground text-balance max-w-2xl mx-auto">
-            Be the first to know when enrollment opens and secure your spot with exclusive early-bird pricing
+            Be the first to know when enrollment opens and secure your spot with
+            exclusive early-bird pricing
           </p>
         </div>
 
@@ -100,7 +124,9 @@ export function WaitlistSection() {
                     type="text"
                     required
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
                     className="h-12 transition-all duration-300 focus:ring-2 focus:ring-primary/20 focus:border-primary"
                     placeholder="Enter your full name"
                   />
@@ -115,7 +141,9 @@ export function WaitlistSection() {
                     type="email"
                     required
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
                     className="h-12 transition-all duration-300 focus:ring-2 focus:ring-primary/20 focus:border-primary"
                     placeholder="your.email@example.com"
                   />
@@ -129,9 +157,11 @@ export function WaitlistSection() {
                     id="phone"
                     type="tel"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
                     className="h-12 transition-all duration-300 focus:ring-2 focus:ring-primary/20 focus:border-primary"
-                    placeholder="+1 (555) 123-4567"
+                    placeholder="+97798000000"
                   />
                 </div>
 
@@ -139,7 +169,12 @@ export function WaitlistSection() {
                   <Label htmlFor="role" className="text-sm font-medium">
                     Professional Role *
                   </Label>
-                  <Select required onValueChange={(value) => setFormData({ ...formData, role: value })}>
+                  <Select
+                    required
+                    onValueChange={(value) =>
+                      setFormData({ ...formData, role: value })
+                    }
+                  >
                     <SelectTrigger className="h-12 transition-all duration-300 focus:ring-2 focus:ring-primary/20 focus:border-primary">
                       <SelectValue placeholder="Select your professional role" />
                     </SelectTrigger>
@@ -181,9 +216,12 @@ export function WaitlistSection() {
                     <Gift className="h-6 w-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-bold mb-2 text-lg">Early Bird Special</h3>
+                    <h3 className="font-bold mb-2 text-lg">
+                      Early Bird Special
+                    </h3>
                     <p className="text-muted-foreground">
-                      Save 30% off the regular price when you join from the waitlist
+                      Save 30% off the regular price when you join from the
+                      waitlist
                     </p>
                   </div>
                 </div>
@@ -198,7 +236,9 @@ export function WaitlistSection() {
                   </div>
                   <div>
                     <h3 className="font-bold mb-2 text-lg">Priority Access</h3>
-                    <p className="text-muted-foreground">Get notified 48 hours before public enrollment opens</p>
+                    <p className="text-muted-foreground">
+                      Get notified 48 hours before public enrollment opens
+                    </p>
                   </div>
                 </div>
               </CardContent>
@@ -211,9 +251,12 @@ export function WaitlistSection() {
                     <Shield className="h-6 w-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-bold mb-2 text-lg">7-Day Money-Back Guarantee</h3>
+                    <h3 className="font-bold mb-2 text-lg">
+                      7-Day Money-Back Guarantee
+                    </h3>
                     <p className="text-muted-foreground">
-                      Full refund if you're not completely satisfied within the first week
+                      Full refund if you're not completely satisfied within the
+                      first week
                     </p>
                   </div>
                 </div>
@@ -223,7 +266,9 @@ export function WaitlistSection() {
             <div className="text-center p-6 bg-gradient-to-r from-card to-muted/20 rounded-xl border border-border/50 animate-pulse-glow">
               <div className="flex items-center justify-center gap-2 mb-2">
                 <Users className="h-5 w-5 text-primary" />
-                <p className="font-bold text-primary">Limited Spots Available</p>
+                <p className="font-bold text-primary">
+                  Limited Spots Available
+                </p>
               </div>
               <p className="text-sm text-muted-foreground">
                 Only 50 students per cohort to ensure personalized attention
@@ -233,5 +278,5 @@ export function WaitlistSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
